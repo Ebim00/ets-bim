@@ -1,70 +1,34 @@
-# Portfolio BIM-Manager — „DATUM / Schwarzplan"
+# Elias ter Schmitten – BIM, CAFM und digitales Bauen
 
-Eine moderne, einseitige Portfolio-/Profilseite für einen **BIM-Manager / BIM-Gesamt­koordinator** (Architektur- & Bauwesen, AEC). Strikt monochrom (warmes Papier-Schwarz-Weiß) mit **einer** Redline-Akzentfarbe, im **Light- und Dark-Mode**, inszeniert als technisches Planwerk („Reinzeichnung") mit dezenten BIM-Anspielungen.
+Die vorhandene Website aus ets-bim.zip wurde im bestehenden Elementstil erweitert. Raster, Farben, Schriften, Hell-/Dunkelmodus und das Planmotiv bleiben erhalten. Neu sind belegte Projektinhalte und ein dauerhaft adressierbarer Videobereich für YouTube.
 
-> **Hinweis:** Alle Inhalte sind **fiktive Mock-Daten** (Persona „Tobias Brennecke", Projekte, Publikationen). Erster Entwurf zum Befüllen mit echten Daten.
+## Vorschau starten
 
----
+Node.js genügt. Es gibt keine zu installierenden Pakete.
 
-## Öffnen
-
-Kein Build-Schritt, keine Abhängigkeiten. Einfach **`index.html` im Browser öffnen** (Doppelklick).
-
-Optional ein lokaler Server (z. B. für saubere Pfade):
-```bash
-python3 -m http.server 8000   # dann http://localhost:8000 öffnen
+```text
+node scripts/build.mjs
+node scripts/check.mjs
+node scripts/preview.mjs
 ```
 
-## Dateistruktur
+Danach http://localhost:4173/ öffnen. Der Videoreiter liegt unter http://localhost:4173/videos/.
 
-```
-ets-bim/
-├─ index.html        # Grundgerüst (Header, Sektions-Container, Footer)
-├─ css/styles.css    # komplettes Design-System (Tokens, Light/Dark, Komponenten)
-└─ js/
-   ├─ data.js        # ⟵ EINZIGE Datenquelle: hier Inhalte bearbeiten
-   └─ app.js         # rendert die Sektionen aus data.js + Interaktionen
-```
+## Inhalte pflegen
 
-## Inhalte anpassen
+- js/data.js: Profil, Kompetenzen, Projekte, Arbeiten und Video-Links.
+- index.html und js/app.js: bestehendes Portfolio.
+- css/styles.css: unverändertes ursprüngliches Design-System.
+- css/videos.css: ergänzende Komponenten im selben Stil.
+- scripts/build.mjs: erzeugt die fertige Website in dist/.
+- js/video-pages.js: Bedienung der Unterseiten und YouTube-Player.
+- assets/projekte/: ausdrücklich zu veröffentlichende Projektdateien; Anleitung im dortigen README.
+- scripts/project-files.mjs: prüft vorhandene Projektdateien und bereitet Downloads vor.
+- permanent-routes.json: feste Adressen zum Schutz gedruckter QR-Codes.
+- ARCHITEKTUR.md: Adressstruktur, QR-Ziele und Anleitung für YouTube.
 
-Alle Texte stehen in **`js/data.js`** im Objekt `window.SITE`:
+## Veröffentlichung auf GitHub Pages
 
-- `persona` — Name, Titel, Tagline, Kontakt, Bio, Kennzahlen, Sprachen, Social-Links
-- `skills` — Kategorien mit Items (`level` = 1–5)
-- `publications` — Publikationen/Vorträge (`type`, `venue`, `year`, `abstract`, `tags`, `href`)
-- `projects` — Projekte (Beiträge, BIM-Leistungen, Tools, Ergebnisse, Tags)
-- `sections` / `meta` — Reihenfolge, Blatt-Codes, Plankopf-Angaben
+`.github/workflows/pages.yml` baut und prüft die Website bei jedem Push auf `main` und veröffentlicht `dist/`. In den Repository-Einstellungen unter **Pages** als Quelle **GitHub Actions** wählen und `ets-bim.de` als **Custom domain** hinterlegen. Die Domain steht auch in `CNAME`.
 
-Nach dem Speichern Seite neu laden — fertig. Die Reihenfolge der Sektionen ergibt sich aus `SITE.sections`.
-
-## Design-System (Kurzfassung)
-
-| | Light („Papier") | Dark („Nachtrender") |
-|---|---|---|
-| Hintergrund | `#F6F5F1` | `#0C0B09` |
-| Text | `#14140F` | `#ECE8E0` |
-| Akzent (Redline) | `#B5392A` | `#E0553F` |
-
-- **Schriften:** Space Grotesk (Display), Inter (Fließtext), IBM Plex Mono (Metadaten/Bemaßung) — via Google Fonts.
-- **Akzentregel:** Rot erscheint nur, wo etwas *aktiv, geprüft oder ein „Clash"* ist (aktive Navigation, Hover, Clash-Knoten, Schlüssel­zahlen).
-- Farben/Maße zentral als CSS-Custom-Properties in `:root` bzw. `[data-theme="dark"]`.
-
-## Features
-
-- 🌗 **Dark/Light-Toggle** (Modell ↔ Papier), Auswahl wird in `localStorage` gespeichert; folgt initial der System­einstellung.
-- 🧭 **Achsraster-Scroll-Spy** links (eingekreiste Achsbuchstaben A–F) + Höhenkoten-Lineal als Scroll-Fortschritt (ab ≥ 1280 px).
-- ✛ **Cursor-Fadenkreuz** mit Live-X/Y-Koordinaten (nur Desktop/Maus).
-- 📐 **Isometrische Massenstudien** je Projekt (in SVG generiert) und im Hero.
-- 🗂 **Sortierbares Publikations-Register** (nach Nr./Jahr/Typ), aufklappbare Abstracts.
-- 🧱 **Aufklappbare Projektkarten** mit vollem BIM-Leistungsumfang.
-- 🔴 **Clash-Netzwerk** als Kontaktgrafik (ein pulsierender „Clash"-Knoten).
-- ⌨️ Taste **`G`** blendet ein CAD-Layout-Raster ein/aus.
-- ♿ Respektiert `prefers-reduced-motion`, Tastatur­fokus (gestrichelte CAD-Auswahl), funktioniert auch ohne JavaScript (Inhalte bleiben sichtbar).
-
-## Nächste Schritte (Ideen)
-
-- Echte Inhalte/Projektbilder einsetzen (Plate-SVG ggf. durch Fotos ersetzen)
-- Eigene Domain + Deployment (statisch hostbar, z. B. Netlify/Vercel/GitHub Pages)
-- Optional: Lebenslauf-PDF-Download, Sprachumschaltung DE/EN, Kontaktformular
-```
+Adressen wie `/videos/` und `/projekte/bachelorarbeit/` werden jeweils durch eine `index.html` in ihrem Verzeichnis bedient. Änderungen an den Quellen vornehmen. Der Build legt die fertigen Seiten in `dist/` ab.

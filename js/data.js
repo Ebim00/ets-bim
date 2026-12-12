@@ -1,175 +1,352 @@
-/* ============================================================================
-   data.js — Einzige Datenquelle der Seite (Mock-Daten, klar fiktiv).
-   Zum Anpassen: einfach Werte hier ändern; app.js rendert daraus die Seite.
-   ========================================================================== */
-
+/* Zentrale Inhalte. Veröffentlichte Adressen dauerhaft erhalten.
+   youtubeUrl: vollständiger YouTube-Link.
+   Projektdateien: files mit id, title, description und filename unter assets/projekte/<slug>/. */
 window.SITE = {
-  /* Plankopf-Metadaten (Footer / Header-Signet) */
-  meta: {
-    sheet: 'A-00',
-    rev: 'C',
-    date: '2026-06',
-    scale: '1:100',
-    project: 'PORTFOLIO / BIM-MANAGEMENT',
+  "meta": {
+    "sheet": "A-00",
+    "rev": "D",
+    "date": "2026-11",
+    "scale": "Digital",
+    "project": "BIM / CAFM / DIGITALES BAUEN"
   },
-
-  /* Sektionen — Reihenfolge, Blatt-Codes (Header-Nav) und Achsbuchstaben
-     (Scroll-Spy in der linken Margin-Leiste). */
-  sections: [
-    { id: 'hero',         axis: 'A', code: 'A-01', nav: 'Intro' },
-    { id: 'about',        axis: 'B', code: 'A-02', nav: 'Über' },
-    { id: 'skills',       axis: 'C', code: 'B-01', nav: 'Skills' },
-    { id: 'projects',     axis: 'D', code: 'C-01', nav: 'Projekte' },
-    { id: 'publications', axis: 'E', code: 'D-01', nav: 'Publikationen' },
-    { id: 'contact',      axis: 'F', code: 'E-01', nav: 'Kontakt' },
+  "siteUrl": "https://ets-bim.de/",
+  "sections": [
+    {
+      "id": "hero",
+      "nav": "Intro",
+      "axis": "A",
+      "code": "A-01"
+    },
+    {
+      "id": "about",
+      "nav": "Über mich",
+      "axis": "B",
+      "code": "A-02"
+    },
+    {
+      "id": "skills",
+      "nav": "Kompetenzen",
+      "axis": "C",
+      "code": "A-03"
+    },
+    {
+      "id": "projects",
+      "nav": "Projekte",
+      "axis": "D",
+      "code": "A-04"
+    },
+    {
+      "id": "videos",
+      "nav": "Videos",
+      "axis": "E",
+      "code": "A-05"
+    },
+    {
+      "id": "publications",
+      "nav": "Arbeiten",
+      "axis": "F",
+      "code": "A-06"
+    },
+    {
+      "id": "contact",
+      "nav": "Kontakt",
+      "axis": "G",
+      "code": "A-07"
+    }
   ],
-
-  persona: {
-    name: 'Elias ter Schmitten',
-    title: 'BIM-Manager / BIM-Gesamtkoordinator (AEC)',
-    tagline: 'BIM-Strukturen, die Bauprojekte wirklich tragen — von den AIA bis in die Bauausführung.',
-    location: 'Hünxe, Deutschland',
-    email: 'mail@elias-ter-schmitten.de',          // Platzhalter — bitte ersetzen
-    phone: '+49 151 2208 7463',                     // Platzhalter — bitte ersetzen
-    availability: 'Ab Q4 2026 für neue Projekte buchbar — Freelance oder Festanstellung, hybrid (Schwerpunkt DACH).',
-    bioLong: [
-      'Ich bin BIM-Manager und BIM-Gesamtkoordinator mit rund 5 Jahren Praxis im Hoch- und Bildungsbau. Ich sorge dafür, dass Architektur, Tragwerk und Gebäudetechnik modellbasiert zusammenarbeiten — von der frühen Planung bis auf die Baustelle.',
-      'Mein Schwerpunkt ist die BIM-Methodik nach ISO 19650: von den Auftraggeber-Informationsanforderungen (AIA) über den BIM-Abwicklungsplan (BAP) bis zur Modellkoordination. So lassen sich Konflikte lösen, bevor sie auf die Baustelle kommen — mit klaren Strukturen und sauberer Datenqualität statt Buzzwords.',
+  "persona": {
+    "name": "Elias ter Schmitten",
+    "title": "BIM · CAFM · Digitales Bauen",
+    "tagline": "Vom zweidimensionalen Plan zum vernetzten Modell – und weiter in den Gebäudebetrieb.",
+    "location": "",
+    "email": "",
+    "phone": "",
+    "languages": [],
+    "socials": [],
+    "availability": "Fachlicher Austausch zu BIM, parametrischer Modellierung und digitalem Gebäudebetrieb.",
+    "bioLong": [
+      "Ich beschäftige mich mit der Frage, wie aus vorhandenen Bauplänen nutzbare digitale Bauwerksinformationen werden. Mein Schwerpunkt liegt auf Building Information Modeling (BIM), strukturierten Bauteildaten und der Verbindung zum Computer-Aided Facility Management (CAFM).",
+      "Im Studium der Baubetriebswirtschaft (B. Eng.) habe ich diese Themen an konkreten Aufgaben bearbeitet: von der parametrischen Modellierung einer Grünbrücke mit Dynamo und Revit bis zur Überführung eines CAD-geplanten Schulgebäudes in ein attribuiertes BIM-Modell.",
+      "Meine Bachelorarbeit verbindet Modellierung und Gebäudebetrieb im Kontext öffentlicher Liegenschaften. Am Beispiel eines Schulgebäudes untersuche ich den Weg von CAD über Revit und das offene Austauschformat IFC bis zu exemplarischen Betriebsabläufen in Dalux FM."
     ],
-    stats: [
-      { value: '5', unit: 'Jahre', label: 'Erfahrung im Bauwesen' },
-      { value: '3', unit: '', label: 'begleitete Projekte' },
-      { value: '1,1', unit: 'Mio m²', label: 'koordinierte BGF' },
-      { value: '9', unit: 'Disziplinen', label: 'in der Koordination' },
+    "stats": [
+      {
+        "value": "2",
+        "unit": "",
+        "label": "dokumentierte BIM-Projekte"
+      },
+      {
+        "value": "2D → 3D",
+        "unit": "",
+        "label": "vom Plan zum Bauwerksmodell"
+      },
+      {
+        "value": "IFC",
+        "unit": "",
+        "label": "Verbindung zwischen Modell und Betrieb"
+      },
+      {
+        "value": "3",
+        "unit": "",
+        "label": "exemplarische Betriebsabläufe"
+      }
     ],
-    highlights: [
-      'BIM-Management & Gesamtkoordination nach ISO 19650',
-      'AIA, BAP und CDE-Setup aus einer Hand',
-      'Modellkoordination & Kollisionsmanagement',
-      'Schulung von Projektteams zu BIM-Standards',
-    ],
-    languages: [
-      { name: 'Deutsch', level: 'Muttersprache' },
-      { name: 'Englisch', level: 'Verhandlungssicher (C1)' },
-    ],
-    socials: [
-      { label: 'LinkedIn', handle: 'in/elias-ter-schmitten', href: 'https://www.linkedin.com/in/elias-ter-schmitten' },
-    ],
+    "highlights": [
+      "BIM-Modellierung auf Grundlage vorhandener CAD-Pläne",
+      "Parametrische Geometrien und wiederverwendbare Revit-Familien",
+      "Betriebsbezogene Attribute, Property Sets und IFC-Export",
+      "BIM und CAFM für den öffentlichen Gebäudebetrieb"
+    ]
   },
-
-  skills: [
+  "skills": [
     {
-      name: 'Standards & Methodik',
-      tag: 'IfcProcess',
-      description: 'Normen und Richtlinien, nach denen ich BIM-Projekte aufsetze und steuere — mein Kernbereich.',
-      items: [
-        { name: 'VDI 2552 (BIM)', level: 4 },
-        { name: 'DIN EN ISO 19650', level: 4 },
-        { name: 'DIN EN ISO 16739 (IFC)', level: 4 },
-      ],
+      "name": "Modellierung & Parametrik",
+      "tag": "IfcApplication",
+      "description": "Geometrie aus Plangrundlagen entwickeln und anpassbar aufbauen.",
+      "items": [
+        {
+          "name": "Autodesk Revit",
+          "note": "Architektur & Bauteilfamilien"
+        },
+        {
+          "name": "Dynamo",
+          "note": "Parametrische Referenzgeometrie"
+        },
+        {
+          "name": "CAD-Plangrundlagen",
+          "note": "Überführung in BIM-Modelle"
+        }
+      ]
     },
     {
-      name: 'Koordination & Modellprüfung',
-      tag: 'IfcRelConnects',
-      description: 'Kollisionsprüfung, Modellabgleich und Issue-Management über alle Gewerke.',
-      items: [
-        { name: 'Autodesk Navisworks', level: 3 },
-        { name: 'Solibri', level: 3 },
-        { name: 'BIMcollab (BCF)', level: 3 },
-      ],
+      "name": "Informationen & Austausch",
+      "tag": "IfcPropertySet",
+      "description": "Bauteile mit strukturierten Informationen für ihre spätere Nutzung verbinden.",
+      "items": [
+        {
+          "name": "IFC",
+          "note": "Modellaustausch & Export"
+        },
+        {
+          "name": "Property Sets",
+          "note": "Bestands- & Prozessdaten"
+        },
+        {
+          "name": "Parameter-Mapping",
+          "note": "Revit-Attribute im IFC-Schema"
+        }
+      ]
     },
     {
-      name: 'BIM-Autorensoftware',
-      tag: 'IfcApplication',
-      description: 'Software zur Erstellung und Pflege der Fachmodelle.',
-      items: [
-        { name: 'Autodesk Revit', level: 4 },
-        { name: 'Graphisoft Archicad', level: 3 },
-      ],
+      "name": "Digitaler Gebäudebetrieb",
+      "tag": "IfcAsset",
+      "description": "Modellinformationen für konkrete Aufgaben im Facility Management nutzen.",
+      "items": [
+        {
+          "name": "Dalux FM",
+          "note": "Produkte, Assets & Rollen"
+        },
+        {
+          "name": "Instandsetzung",
+          "note": "Meldung bis Bearbeitung"
+        },
+        {
+          "name": "Betriebsorganisation",
+          "note": "Umzüge & wiederkehrende Aufträge"
+        }
+      ]
     },
     {
-      name: 'Management & Soft Skills',
-      tag: 'IfcActor',
-      description: 'Kommunikation und Steuerung von Menschen und Prozessen im Projektumfeld.',
-      items: [
-        { name: 'Stakeholder-Management', level: 4 },
-        { name: 'Schulung & Wissensvermittlung', level: 4 },
-        { name: 'Konfliktmoderation & Kommunikation', level: 4 },
-      ],
-    },
+      "name": "Dokumentation & Vermittlung",
+      "tag": "IfcDocument",
+      "description": "Arbeitsschritte nachvollziehbar dokumentieren und Ergebnisse anschaulich erklären.",
+      "items": [
+        {
+          "name": "Wissenschaftliche Ausarbeitung",
+          "note": "Methodik & Bewertung"
+        },
+        {
+          "name": "Projektpräsentation",
+          "note": "Modelle & Arbeitsabläufe"
+        },
+        {
+          "name": "D5 Render",
+          "note": "Visualisierung der Grünbrücke"
+        }
+      ]
+    }
   ],
-
-  projects: [
+  "projects": [
     {
-      title: 'Neubau Verwaltungs- und Bürocampus „Rheinkontor"',
-      client: 'Rheinkontor Immobilien GmbH & Co. KG (fiktiv)',
-      role: 'BIM-Gesamtmanagement (Auftraggeberseite)',
-      year: '2021–2023',
-      location: 'Düsseldorf',
-      type: 'Hochbau / Bürogebäude',
-      size: 'ca. 38.500 m² BGF',
-      status: 'Fertiggestellt',
-      summary: 'Siebengeschossiger Bürocampus für rund 2.200 Arbeitsplätze, durchgängig als BIM-Pilot des Bauherrn umgesetzt.',
-      contributions: [
-        'AIA und Modellierungsrichtlinie für den Bauherrn erstellt',
-        'BIM-Abwicklungsplan (BAP) mit den Fachplanern aufgesetzt',
-        'Common Data Environment (CDE) eingerichtet und betrieben',
-        'Wöchentliche Koordination und Kollisionsprüfung (BCF)',
+      "slug": "gruenbruecke",
+      "image": {
+        "src": "assets/images/gruenbruecke-render.webp",
+        "alt": "Visualisierung der begrünten Bogenbrücke über eine mehrspurige Straße",
+        "width": 1920,
+        "height": 1080
+      },
+      "title": "Grünbrücke als BIM-Modellprojekt",
+      "client": "Hochschulprojekt · Ingenieurpraktikum",
+      "role": "Parametrische Modellierung, Attribuierung & Dokumentation",
+      "year": "2025",
+      "location": "Hochschulprojekt",
+      "type": "Infrastruktur / Landschaft & Bauwerk",
+      "size": "Grünbrücke",
+      "status": "Dokumentiertes Modellprojekt",
+      "videoCollection": "gruenbruecke",
+      "summary": "Aus zweidimensionalen Ausführungsplänen entsteht das digitale Modell einer Grünbrücke: mit parametrischer Referenzgeometrie, strukturierten Attributen und Visualisierung.",
+      "contributions": [
+        "Referenzgeometrie für Haupt-, Neben- und Querbinder sowie das Gelände mit Dynamo erstellt",
+        "Bauteile auf Grundlage des Referenzgerüsts in Revit modelliert",
+        "Attribute in Anlehnung an BIM-Hamburg sowie LBP- und LAP-Property-Sets des BIM-Objektkatalogs Landschaft_Freianlagen zugeordnet",
+        "Das Dynamo-Skript und die Modellierungsschritte schriftlich erläutert"
       ],
-      outcomes: [
-        'Über 1.400 Kollisionen vor Ausführung modellbasiert gelöst',
-        'Nachträge aus Planungsfehlern um ca. 35 % reduziert',
-        'As-built-Modell als Grundlage für das Facility Management übergeben',
+      "outcomes": [
+        "Parametrisch anpassbares Referenzgerüst und modelliertes Bauwerk",
+        "Verbindung von Bauwerksgeometrie und Informationen der Landschaftsplanung",
+        "Visualisierung mit D5 Render und Dokumentation des Workflows"
       ],
-      tools: ['Autodesk Revit', 'Navisworks', 'Solibri', 'BIM 360 (CDE)'],
-      tags: ['Hochbau', 'Bürogebäude', 'ISO 19650', 'CDE', 'Kollisionsprüfung'],
+      "tools": [
+        "Dynamo",
+        "Autodesk Revit",
+        "IFC",
+        "D5 Render"
+      ],
+      "tags": [
+        "Grünbrücke",
+        "Parametrik",
+        "Landschaftsplanung"
+      ],
+      "files": []
     },
     {
-      title: 'Wohnquartier „Lindenhöfe"',
-      client: 'Wohnungsgenossenschaft Aufbau eG (fiktiv)',
-      role: 'BIM-Koordinator (Planungsphase)',
-      year: '2022–2024',
-      location: 'Leipzig',
-      type: 'Wohnungsbau / Quartier',
-      size: 'ca. 31.000 m² BGF',
-      status: 'In Realisierung',
-      summary: 'Gemischtes Wohnquartier mit überwiegend seriell vorgefertigten Typengebäuden — BIM zur Steuerung von Varianten und Vorfertigung.',
-      contributions: [
-        'Typengebäude-Modelle für schnelle Variantenstudien aufgebaut',
-        'Schnittstellen Architektur / Tragwerk / Vorfertigung koordiniert',
-        'Modellbasierte Mengen für Kostenkennwerte je Wohneinheit',
-        'BAP für die ausführenden Fertigteilwerke erstellt',
+      "slug": "bachelorarbeit",
+      "image": {
+        "src": "assets/images/bachelorarbeit-tga-architektur.webp",
+        "alt": "Schnittansicht des Schulgebäudes mit Architektur und farbig dargestellter technischer Gebäudeausrüstung",
+        "width": 1920,
+        "height": 1307
+      },
+      "title": "Vom CAD-Plan zum digitalen Gebäudebetrieb",
+      "client": "Bachelorarbeit · Baubetriebswirtschaft",
+      "role": "Modellierung, Attribuierung & exemplarische CAFM-Umsetzung",
+      "year": "2025–2026",
+      "location": "Neuenhaus · Grafschaft Bentheim",
+      "type": "Bildungsbau / BIM & CAFM",
+      "size": "Schulgebäude",
+      "status": "Bachelorarbeit",
+      "videoCollection": "bachelorarbeit",
+      "summary": "Ein CAD-geplanter Anbau des Lise-Meitner-Gymnasiums wird zum attribuierten BIM-Modell und zur Grundlage für exemplarische Abläufe in Dalux FM.",
+      "contributions": [
+        "Architekturmodell aus den CAD-Ausführungsplänen in Revit erstellt",
+        "Projektspezifische Fenster als parametrische, wiederverwendbare Revit-Familie aufgebaut",
+        "Vorhandenes TGA-Modell aufbereitet und mit dem Architekturmodell zusammengeführt",
+        "Betriebsbezogene Attribute strukturiert und eine IFC-Exportkonfiguration mit Parameter-Mapping vorbereitet",
+        "Produkte, Assets und Benutzerrollen in Dalux FM eingerichtet"
       ],
-      outcomes: [
-        'Planungszeit für Variantenstudien um ca. 40 % reduziert',
-        'Vorfertigungsgrad der Bäder auf rund 85 % gesteigert',
-        'Belastbare Kostenkennwerte je Wohneinheit bereitgestellt',
+      "outcomes": [
+        "Architekturmodell, aufbereitetes TGA-Modell und parametrische Fensterfamilie",
+        "Exemplarische Umsetzung von Instandsetzung, Umzugsmanagement und wiederkehrenden Arbeitsaufträgen",
+        "Bewertung der geometrischen und alphanumerischen Informationsgrundlage sowie der Übertragbarkeit auf weitere Liegenschaften"
       ],
-      tools: ['Autodesk Revit', 'Solibri', 'BIMcollab', 'Construction Cloud (CDE)'],
-      tags: ['Wohnungsbau', 'Serielles Bauen', 'Mengenermittlung', 'BIM-Koordination', 'BAP'],
-    },
+      "tools": [
+        "Autodesk Revit",
+        "IFC",
+        "Dalux FM"
+      ],
+      "tags": [
+        "Bachelorarbeit",
+        "Öffentlicher Gebäudebetrieb",
+        "CAFM"
+      ],
+      "files": []
+    }
   ],
-
-  publications: [
+  "publications": [
     {
-      title: 'openBIM in der Praxis: Verlustfreier Modellaustausch über IFC',
-      type: 'Fachartikel',
-      venue: 'Bauingenieur (VDI Fachmedien)',
-      year: '2022',
-      coAuthors: [],
-      abstract: 'Wie sich Informationsverluste beim IFC-Austausch zwischen Architektur und Tragwerk vermeiden lassen — mit einem praxistauglichen Prüf-Workflow für mehr Datenqualität.',
-      href: '#',
-      tags: ['openBIM', 'IFC', 'Qualitätssicherung'],
+      "title": "Überführung eines CAD-geplanten Schulgebäudes in ein attribuiertes BIM-Modell zur Integration in das Facility Management – im BIM-Anwendungsfall „Betreiben“",
+      "type": "Bachelorarbeit",
+      "venue": "Studiengang Baubetriebswirtschaft (B. Eng.)",
+      "year": "2026",
+      "coAuthors": [],
+      "abstract": "Entwicklung und exemplarische Umsetzung eines Workflows von vorhandenen CAD-Ausführungsplänen über ein mit betriebsrelevanten Attributen angereichertes BIM-Modell bis zur Nutzung in Dalux FM. Betrachtet werden die Informationsgrundlage und die Übertragbarkeit auf weitere öffentliche Liegenschaften.",
+      "href": "projekte/bachelorarbeit/",
+      "tags": [
+        "BIM",
+        "IFC",
+        "CAFM"
+      ]
     },
     {
-      title: 'Vom Datengrab zum Datenraum: Aufbau einer Common Data Environment',
-      type: 'Vortrag',
-      venue: 'BIM World MUNICH',
-      year: '2023',
-      coAuthors: [],
-      abstract: 'Praxisbericht zum Aufbau einer Common Data Environment nach ISO 19650 — mit den wichtigsten Lessons Learned zu Rollen, Rechten und Akzeptanz im Team.',
-      href: '#',
-      tags: ['CDE', 'ISO 19650', 'Informationsmanagement'],
-    },
+      "title": "3D-Modellierung und Attribuierung einer Grünbrücke als Ausgleichsmaßnahme",
+      "type": "Projektarbeit",
+      "venue": "BIM-Modellprojekt · Ingenieurpraktikum",
+      "year": "2025",
+      "coAuthors": [],
+      "abstract": "Dokumentation des parametrischen Referenzgerüsts in Dynamo, der Modellierung in Revit und der Attribuierung unter Einbeziehung der Landschaftsplanung.",
+      "href": "projekte/gruenbruecke/",
+      "tags": [
+        "Dynamo",
+        "Revit",
+        "Grünbrücke"
+      ]
+    }
   ],
+  "videoCollections": [
+    {
+      "slug": "bachelorarbeit",
+      "title": "Bachelorarbeit · BIM & CAFM",
+      "kicker": "Vom Plan in den Betrieb",
+      "description": "Begleitende Erklärvideos zum Workflow der Bachelorarbeit: Modellierung, Informationsübergabe und exemplarische Betriebsabläufe.",
+      "project": "bachelorarbeit",
+      "videos": [
+        {
+          "id": "instandsetzung",
+          "title": "Anwendungsszenario 1 · Instandsetzung",
+          "description": "Instandsetzung in Dalux FM: vom gemeldeten Mangel über den Arbeitsauftrag bis zur Bearbeitung am zugehörigen Asset.",
+          "transcript": "",
+          "youtubeUrl": "https://youtu.be/PgGjz3wiZKM"
+        },
+        {
+          "id": "umzugsmanagement",
+          "title": "Anwendungsszenario 2 · Umzugsmanagement",
+          "description": "Umzugsmanagement in Dalux FM anhand der Gebäude-, Raum- und Inventarinformationen.",
+          "transcript": "",
+          "youtubeUrl": "https://youtu.be/WpswdKZQ6ps"
+        },
+        {
+          "id": "wiederkehrende-auftraege",
+          "title": "Anwendungsszenario 3 · Wiederkehrende Arbeitsaufträge",
+          "description": "Wiederkehrende Arbeitsaufträge in Dalux FM: regelmäßige Aufgaben planen und mit Checklisten bearbeiten.",
+          "transcript": "",
+          "youtubeUrl": "https://youtu.be/c7BOuIe1IRg"
+        },
+        {
+          "id": "fensterfamilie",
+          "title": "Parametrische Fensterfamilie",
+          "description": "Aufbau und Parametrisierung der projektspezifischen Fensterfamilie in Autodesk Revit.",
+          "transcript": "",
+          "youtubeUrl": ""
+        }
+      ]
+    },
+    {
+      "slug": "gruenbruecke",
+      "title": "Grünbrücke · Parametrik & BIM",
+      "kicker": "Von der Referenzkurve zum Bauwerk",
+      "description": "Ein eigener Bereich für künftige Projekteinblicke zur Modellierung und Attribuierung der Grünbrücke.",
+      "project": "gruenbruecke",
+      "videos": []
+    }
+  ],
+  "redirects": [
+    {
+      "from": "videos/bachelorarbeit/modellierung/",
+      "to": "videos/bachelorarbeit/"
+    },
+    {
+      "from": "videos/bachelorarbeit/ifc-attribute/",
+      "to": "videos/bachelorarbeit/"
+    }
+  ]
 };

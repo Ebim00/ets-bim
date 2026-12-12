@@ -22,11 +22,12 @@
 
   /* Sektions-Konfiguration (Titel/Leads je Blatt) */
   var SEC = {
-    about:        { title: 'Über mich',                 lead: 'Vom Bauzeichner zum BIM-Gesamtkoordinator — 5 Jahre an der Schnittstelle von Modell, Methode und Baustelle.' },
-    skills:       { title: 'Skills, Tools & Programme', lead: 'Standards & Methodik, Koordination, Autorensoftware und Management — nach Disziplin gegliedert.' },
-    publications: { title: 'Publikationen & Vorträge',  lead: 'Fachbeiträge, Konferenzvorträge, Normungsmitarbeit und Podcasts rund um openBIM, ISO 19650 und Datenqualität.' },
-    projects:     { title: 'Ausgewählte Projekte',      lead: 'Hochbau, Gesundheit, Bildung, Infrastruktur, Bestand und Industrie — koordiniert über alle Fachdisziplinen.' },
-    contact:      { title: 'Kontakt',                   lead: 'Offen für Projekte und Zusammenarbeit im DACH-Raum. Schreiben wir die Bezugslinie für Ihr nächstes Vorhaben.' }
+    about: {title: 'Über mich', lead: 'Bauwerksinformationen durchgängig denken: vom Studium über die Modellierung bis zum öffentlichen Gebäudebetrieb.'},
+    skills: {title: 'Kompetenzen & Werkzeuge', lead: 'Werkzeuge und Methoden aus meinen dokumentierten Hochschul- und Abschlussprojekten.'},
+    projects: {title: 'Ausgewählte Projekte', lead: 'Zwei Anwendungen, ein Gedanke: vorhandene Pläne in nutzbare Bauwerksinformationen überführen.'},
+    videos: {title: 'Videos & Erklärungen', lead: 'Modelle und Arbeitsabläufe Schritt für Schritt. Nach Projekten geordnet, direkt zum passenden Thema.'},
+    publications: {title: 'Wissenschaftliche Arbeiten', lead: 'Die fachlichen Grundlagen und dokumentierten Ergebnisse meiner Projekte.'},
+    contact: {title: 'Im Austausch bleiben', lead: 'BIM, parametrische Modellierung und der Weg in den digitalen Gebäudebetrieb.'}
   };
   function secMeta(id) { for (var i = 0; i < S.sections.length; i++) if (S.sections[i].id === id) return S.sections[i]; return {}; }
 
@@ -112,6 +113,7 @@
     var p = S.persona;
     var nameEl = $('.header__name-main');
     if (nameEl) nameEl.textContent = p.name;
+    $('.header__name-sub').textContent = 'BIM / CAFM';
     document.title = p.name + ' — ' + p.title;
   }
 
@@ -119,32 +121,22 @@
   function renderNav() {
     var nav = $('#nav');
     nav.innerHTML = S.sections.map(function (s) {
-      return '<a class="nav-link" href="#' + s.id + '" data-target="' + s.id + '">' + esc(s.nav) + '</a>';
+      return '<a class="nav-link" href="' + (s.id === 'videos' ? 'videos/' : '#' + s.id) + '" data-target="' + s.id + '">' + esc(s.nav) + '</a>';
     }).join('');
   }
 
   /* ---------- Hero ---------------------------------------------------------- */
   function renderHero() {
     var p = S.persona;
-    var nameParts = p.name.split(' ');
-    var first = nameParts.shift();
-    var last = nameParts.join(' ');
-    var stats = p.stats.map(function (st, i) {
-      return '<div class="stat reveal" data-delay="' + (i % 3) + '">' +
-        '<div class="stat__value tnum">' + esc(st.value) + '<span class="stat__unit">' + esc(st.unit) + '</span></div>' +
-        '<div class="stat__label">' + esc(st.label) + '</div>' +
-      '</div>';
-    }).join('');
 
     $('#hero').innerHTML =
       '<div class="hero">' +
         '<div class="hero__axo">' + heroAxoSVG() + '</div>' +
         '<div class="container hero__inner">' +
-          '<h1 class="hero__title">' + esc(first) + '<br><span class="is-accent">' + esc(last) + '</span></h1>' +
+          '<h1 class="hero__title">ets-BIM</h1>' +
           '<p class="hero__role">' + esc(p.title) + '</p>' +
           '<p class="hero__tagline">' + esc(p.tagline) + '</p>' +
         '</div>' +
-        '<div class="container"><div class="hero__stats">' + stats + '</div></div>' +
       '</div>';
   }
 
@@ -170,10 +162,10 @@
           '<aside class="reveal" data-delay="1">' +
             '<dl class="specsheet">' +
               '<div class="specsheet__head"><span>Stammdaten</span></div>' +
-              '<div class="specrow"><dt>Standort</dt><dd>' + esc(p.location) + '</dd></div>' +
-              '<div class="specrow"><dt>Status</dt><dd>' + esc(p.availability) + '</dd></div>' +
-              '<div class="specrow"><dt>E-Mail</dt><dd><a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a></dd></div>' +
-              '<div class="specrow"><dt>Telefon</dt><dd><a href="tel:' + esc(p.phone.replace(/\s/g, '')) + '">' + esc(p.phone) + '</a></dd></div>' +
+              '<div class="specrow"><dt>Fachgebiet</dt><dd>BIM &amp; CAFM</dd></div>' +
+              '<div class="specrow"><dt>Studium</dt><dd>Baubetriebswirtschaft (B. Eng.)</dd></div>' +
+              '<div class="specrow"><dt>Fokus</dt><dd>Modell, Information &amp; Betrieb</dd></div>' +
+              '<div class="specrow"><dt>Projekte</dt><dd>Schulgebäude &amp; Grünbrücke</dd></div>' +
               langs + socials +
             '</dl>' +
           '</aside>' +
@@ -192,7 +184,7 @@
       var rows = cat.items.map(function (it) {
         return '<div class="skillrow">' +
           '<span class="skillrow__name">' + esc(it.name) + '</span>' +
-          levelBar(it.level) +
+          '<span class="skillrow__note mono">' + esc(it.note) + '</span>' +
         '</div>';
       }).join('');
       return '<div class="skillcat reveal" data-delay="' + (i % 2) + '">' +
@@ -238,7 +230,7 @@
             '<p class="pub__authors">' + authors + '</p>' +
             '<p class="pub__abstract">' + esc(p.abstract) + '</p>' +
             '<div class="pub__tags">' + tags + '</div>' +
-            '<a class="pub__link mono" href="' + esc(p.href) + '">Zur Publikation →</a>' +
+            '<a class="pub__link mono" href="' + esc(p.href) + '">Zur Projektbeschreibung →</a>' +
           '</div>' +
         '</div></div>' +
       '</div>';
@@ -263,7 +255,7 @@
   function renderProjects() {
     var cards = S.projects.map(function (pr, i) {
       var quick = [
-        ['Bauherr', pr.client.replace(/\s*\(fiktiv\)/, '')],
+        ['Kontext', pr.client.replace(/\s*\(fiktiv\)/, '')],
         ['Rolle', pr.role],
         ['Standort', pr.location],
         ['Größe', pr.size]
@@ -272,12 +264,10 @@
       var contrib = pr.contributions.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
       var outcomes = pr.outcomes.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
       var tools = pr.tools.map(function (t) { return '<span class="tag mono">' + esc(t) + '</span>'; }).join('');
-      var dimVal = (pr.size.match(/[\d.]+\s*m²/) || ['BGF n/a'])[0];
 
-      return '<article class="project reveal" data-delay="' + (i % 2) + '">' +
-        '<div class="project__plate">' + projectPlateSVG(i) +
-          '<span class="project__plate-tag mono">' + esc(pr.type.split('/')[0].trim()) + '</span>' +
-          '<span class="project__plate-dim mono">↧ ' + esc(dimVal) + ' · ' + esc(pr.year) + '</span>' +
+      return '<article id="projekt-' + esc(pr.slug) + '" class="project reveal" data-delay="' + (i % 2) + '">' +
+        '<div class="project__plate">' +
+          '<img class="project__image" src="' + esc(pr.image.src) + '" alt="' + esc(pr.image.alt) + '" width="' + pr.image.width + '" height="' + pr.image.height + '" loading="lazy" decoding="async">' +
         '</div>' +
         '<div class="project__body">' +
           '<div class="project__meta">' +
@@ -287,8 +277,9 @@
           '<h3 class="project__title">' + esc(pr.title) + '</h3>' +
           '<p class="project__summary">' + esc(pr.summary) + '</p>' +
           '<dl class="project__quickfacts">' + quick + '</dl>' +
+          '<div class="project__links"><a class="text-link mono" href="projekte/' + esc(pr.slug) + '/">Projekt ansehen →</a></div>' +
           '<button class="project__toggle mono" type="button" aria-expanded="false">' +
-            '<span class="pm">+</span><span class="project__toggle-label">Projektdetails &amp; BIM-Leistungen</span>' +
+            '<span class="pm">+</span><span class="project__toggle-label">Vorgehen &amp; Ergebnisse</span>' +
           '</button>' +
           '<div class="project__detail"><div class="project__detail-inner">' +
             '<div class="detail-block"><h4>Leistungen</h4><ul class="detail-list">' + contrib + '</ul></div>' +
@@ -303,6 +294,15 @@
       '<div class="container">' + sectionHead('projects') +
         '<div class="projects__grid">' + cards + '</div>' +
       '</div>';
+  }
+
+
+  function renderVideoOverview() {
+    $('#videos').innerHTML = '<div class="container">' + sectionHead('videos') +
+      '<div class="video-collections">' + S.videoCollections.map(function(c, i) {
+        var ready = c.videos.filter(function(v) { return v.youtubeUrl; }).length;
+        return '<a class="collection-card reveal" href="videos/' + esc(c.slug) + '/"><span class="eyebrow">V–0' + (i+1) + ' / ' + esc(c.kicker) + '</span><h3>' + esc(c.title) + '</h3><p>' + esc(c.description) + '</p><span class="collection-card__foot mono">' + (ready ? ready + ' Videos verfügbar' : 'Videos in Vorbereitung') + '<span aria-hidden="true">↗</span></span></a>';
+      }).join('') + '</div><a class="text-link mono video-overview-link" href="videos/">Alle Videoprojekte ansehen →</a></div>';
   }
 
   /* ---------- Kontakt / Clash-Netzwerk -------------------------------------- */
@@ -343,46 +343,29 @@
   }
   function renderContact() {
     var p = S.persona;
-    var channels = [
-      { label: 'E-Mail', value: p.email, href: 'mailto:' + p.email },
-      { label: 'Telefon', value: p.phone, href: 'tel:' + p.phone.replace(/\s/g, '') }
-    ].concat(p.socials.map(function (s) { return { label: s.label, value: s.handle, href: s.href }; }));
-
-    var rows = channels.map(function (ch) {
-      return '<a class="channel" href="' + esc(ch.href) + '"' + (/^https?:/.test(ch.href) ? ' target="_blank" rel="noopener"' : '') + '>' +
-        '<span class="channel__label">' + esc(ch.label) + '</span>' +
-        '<span class="channel__value">' + esc(ch.value) + '</span>' +
-        '<span class="channel__node" aria-hidden="true"></span>' +
-      '</a>';
-    }).join('');
-
-    $('#contact').innerHTML =
-      '<div class="container">' + sectionHead('contact') +
-        '<div class="contact__inner reveal">' +
-          '<p class="contact__lead">Lassen Sie uns die <span class="is-accent">Kollision</span> auflösen, bevor sie auf die Baustelle kommt.</p>' +
-          '<p class="contact__intro">' + esc(p.availability) + '</p>' +
-          '<a class="contact__cta mono" href="mailto:' + esc(p.email) + '?subject=Projektanfrage%20BIM-Management">Projekt anfragen <span class="arrow">→</span></a>' +
-          '<div class="contact__channels">' + rows + '</div>' +
-        '</div>' +
-      '</div>';
+    var contacts = [];
+    if (p.email) contacts.push('<a class="channel" href="mailto:' + esc(p.email) + '">E-Mail · ' + esc(p.email) + ' →</a>');
+    if (p.phone) contacts.push('<a class="channel" href="tel:' + esc(p.phone.replace(/\s/g, '')) + '">Telefon · ' + esc(p.phone) + '</a>');
+    p.socials.forEach(function(s) { contacts.push('<a class="channel" href="' + esc(s.href) + '" rel="noopener" target="_blank">' + esc(s.label) + ' →</a>'); });
+    $('#contact').innerHTML = '<div class="container">' + sectionHead('contact') + '<div class="contact__inner reveal"><p class="contact__lead">Wie werden aus Plänen <span class="is-accent">Informationen für den Betrieb?</span></p><p class="contact__intro">' + esc(p.availability) + '</p><div class="contact__channels">' + (contacts.join('') || '<p class="contact__pending">Öffentliche Kontaktmöglichkeiten werden ergänzt.</p>') + '</div></div></div>';
   }
 
   /* ---------- Footer / Plankopf --------------------------------------------- */
   function renderPlankopf() {
     var m = S.meta, p = S.persona;
-    var year = 2026;
+    var year = new Date().getFullYear();
     $('#plankopf').innerHTML =
       '<dl class="plankopf__grid">' +
         '<div class="pk-cell pk-cell--brand"><dt>Verfasser</dt><dd>' + esc(p.name) + '</dd></div>' +
-        '<div class="pk-cell"><dt>Rolle</dt><dd>BIM-Manager</dd></div>' +
+        '<div class="pk-cell"><dt>Rolle</dt><dd>BIM / CAFM</dd></div>' +
         '<div class="pk-cell"><dt>Maßstab</dt><dd>' + esc(m.scale) + '</dd></div>' +
         '<div class="pk-cell"><dt>Blatt</dt><dd>' + esc(m.sheet) + '</dd></div>' +
         '<div class="pk-cell"><dt>Revision</dt><dd class="pk-rev">REV ' + esc(m.rev) + ' · ' + esc(m.date) + '</dd></div>' +
       '</dl>' +
       '<div class="plankopf__base">' +
         '<span>© ' + year + ' ' + esc(p.name) + ' — ' + esc(m.project) + '</span>' +
-        '<span>Fiktives Demo-Portfolio · Mock-Daten · gebaut als technische Reinzeichnung</span>' +
-        '<span><a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a></span>' +
+        '<span>Modell · Information · Betrieb</span>' +
+        '<span><a href="videos/">Videos &amp; Erklärungen →</a></span>' +
       '</div>';
   }
 
@@ -410,11 +393,13 @@
       var open = nav.classList.toggle('is-open');
       burger.classList.toggle('is-open', open);
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
     });
     nav.addEventListener('click', function (e) {
       if (e.target.closest('.nav-link')) {
         nav.classList.remove('is-open'); burger.classList.remove('is-open');
         burger.setAttribute('aria-expanded', 'false');
+        burger.setAttribute('aria-label', 'Menü öffnen');
       }
     });
   }
@@ -509,7 +494,7 @@
       var card = btn.closest('.project');
       var open = card.classList.toggle('is-open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.querySelector('.project__toggle-label').textContent = open ? 'Details schließen' : 'Projektdetails & BIM-Leistungen';
+      btn.querySelector('.project__toggle-label').textContent = open ? 'Details schließen' : 'Vorgehen & Ergebnisse';
     });
   }
 
@@ -522,6 +507,7 @@
     renderSkills();
     renderPubs();
     renderProjects();
+    renderVideoOverview();
     renderContact();
     renderPlankopf();
 
